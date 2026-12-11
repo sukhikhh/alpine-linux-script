@@ -16,8 +16,12 @@ sed -i 's|/bin/ash|/bin/zsh|g' /etc/passwd
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions && git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 
 # Add plugins to .zshrc
-sed -i 's/plugins=(git)/plugins=(git zsh-autosuggestions zsh-syntax-highlighting)/g' ~/.zshrc
+ZSHRC="$HOME/.zshrc"
+if [ -f "$ZSHRC" ]; then
+  sed -i 's|plugins=(git)|plugins=(git zsh-autosuggestions zsh-syntax-highlighting)|' "$ZSHRC"
+fi
 
 # Set up a custom theme for oh-my-zsh
-sed -i 's/ZSH_THEME="agnoster"/ZSH_THEME="agnoster"/g' ~/.zshrc
-source ~/.zshrc
+ZSH_THEME="agnoster"
+sed -i "s/ZSH_THEME=\"agnoster\"/ZSH_THEME=\"$ZSH_THEME\"/g" "$ZSHRC"
+source "$ZSHRC"
