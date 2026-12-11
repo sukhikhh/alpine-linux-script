@@ -7,4 +7,4 @@ Bash script for customize your Alpine Linux
 
 * Install bash script
 
-``` bash <(wget -qO- https://raw.githubusercontent.com/rediskazavr/alpine-linux-script/refs/heads/main/bash.sh)  ```
+``` wget -qO- https://raw.githubusercontent.com/sukhikhh/alpine-linux-script/main/bash.sh | sh  ```
